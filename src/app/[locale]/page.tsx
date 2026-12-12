@@ -41,13 +41,17 @@ export default async function HomePage({ params }: HomeProps) {
         heading={experienceLabels.title}
         currentLabel={experienceLabels.current}
       />
-      {recentNotes.length > 0 && (
-        <section className="home-section" aria-labelledby="notes-heading">
-          <h2 id="notes-heading">{notes.title}</h2>
-          <NoteList notes={recentNotes} locale={locale} includeYear />
-          <p className="all-notes"><Link href={notesPaths[locale]}>{notes.all}</Link></p>
-        </section>
-      )}
+      <section className="home-section" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">{notes.title}</h2>
+        {recentNotes.length === 0 ? (
+          <p className="text-muted">{notes.empty}</p>
+        ) : (
+          <>
+            <NoteList notes={recentNotes} locale={locale} includeYear />
+            <p className="all-notes"><Link href={notesPaths[locale]}>{notes.all}</Link></p>
+          </>
+        )}
+      </section>
     </SiteFrame>
   )
 }

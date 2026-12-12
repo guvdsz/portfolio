@@ -20,7 +20,7 @@ interface PageMetadata {
   path: string
   translations: LocalizedPaths
   title: string
-  description: string
+  description?: string
   type?: 'website' | 'article'
   useDefault?: boolean
   publishedTime?: string

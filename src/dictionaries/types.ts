@@ -3,7 +3,9 @@ export type ParagraphPart = string | { text: string; href: string }
 export interface Dictionary {
   navigation: {
     notes: string
+    books: string
     primary: string
+    social: string
     language: string
     darkMode: string
     skip: string
@@ -19,8 +21,13 @@ export interface Dictionary {
   }
   notes: {
     title: string
-    description: string
     all: string
+    empty: string
+  }
+  books: {
+    title: string
+    description: string
+    reading: string
   }
   projects: {
     title: string

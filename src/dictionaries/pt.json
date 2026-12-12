@@ -1,7 +1,9 @@
 {
   "navigation": {
     "notes": "Notas",
+    "books": "Livros",
     "primary": "Navegação principal",
+    "social": "Redes sociais",
     "language": "Idioma",
     "darkMode": "Tema escuro",
     "skip": "Ir para o conteúdo"
@@ -35,9 +37,14 @@
     "empty": "Estou preparando os projetos que quero compartilhar aqui.",
     "back": "Voltar aos projetos"
   },
+  "books": {
+    "title": "Livros",
+    "description": "O que estou lendo no momento.",
+    "reading": "Lendo no momento"
+  },
   "notes": {
     "title": "Notas",
-    "description": "Notas sobre o que aprendo ao trabalhar com arquivos, streams e conexões no Node.js.",
-    "all": "Todas as notas"
+    "all": "Todas as notas",
+    "empty": "Estou preparando as notas que quero compartilhar aqui."
   }
 }

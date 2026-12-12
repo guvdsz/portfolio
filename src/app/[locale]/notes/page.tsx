@@ -16,7 +16,6 @@ export async function generateMetadata({ params }: NotesProps) {
     path: notesPaths[locale],
     translations: notesPaths,
     title: notes.title + ' | ' + author,
-    description: notes.description,
   })
 }
 
@@ -26,11 +25,11 @@ export default async function NotesPage({ params }: NotesProps) {
   const byYear = Map.groupBy(listNotes(locale), (note) => note.publishedAt.slice(0, 4))
 
   return (
-    <SiteFrame locale={locale} paths={notesPaths} labels={navigation} onNotesIndex>
+    <SiteFrame locale={locale} paths={notesPaths} labels={navigation} current="notes">
       <div className="intro">
         <h1>{notes.title}</h1>
-        <p>{notes.description}</p>
       </div>
+      {byYear.size === 0 && <p className="home-section text-muted">{notes.empty}</p>}
       {[...byYear].map(([year, entries]) => (
         <section className="home-section" key={year} aria-labelledby={'year-' + year}>
           <h2 id={'year-' + year} className="year-heading">{year}</h2>

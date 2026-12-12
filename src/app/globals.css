@@ -42,6 +42,14 @@ html {
     transition: background-color 160ms ease, border-color 160ms ease;
   }
 
+  .book-card h3 {
+    transition: color 200ms ease, text-decoration-color 200ms ease;
+  }
+
+  .book-cover {
+    transition: border-color 200ms ease;
+  }
+
   html:has(#experience:target) {
     scroll-behavior: smooth;
   }
@@ -107,7 +115,7 @@ a:focus-visible {
 .site-header,
 .header-controls,
 .primary-nav,
-.site-footer ul {
+.social-links ul {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -131,6 +139,10 @@ a:focus-visible {
 .header-controls {
   align-items: center;
   gap: 0.5rem 1rem;
+}
+
+.primary-nav {
+  gap: inherit;
 }
 
 .locale-switcher,
@@ -191,7 +203,7 @@ a:focus-visible {
 }
 
 .site-main {
-  padding-top: 3.5rem;
+  padding-block: 2.5rem 3.5rem;
   overflow-wrap: anywhere;
 }
 
@@ -427,6 +439,47 @@ h4 {
   white-space: nowrap;
 }
 
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 1.5rem 1.25rem;
+}
+
+.book-card {
+  display: block;
+  opacity: 1;
+}
+
+.book-card h3 {
+  color: color-mix(in srgb, var(--foreground) 70%, var(--background));
+  text-decoration: underline transparent;
+  text-underline-offset: 0.2em;
+}
+
+.book-card:hover h3,
+.book-card:focus-visible h3 {
+  color: var(--foreground);
+  text-decoration-color: currentColor;
+}
+
+.book-card:hover .book-cover,
+.book-card:focus-visible .book-cover {
+  border-color: var(--muted);
+}
+
+.book-cover {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.625rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.25rem;
+}
+
+.book-grid h3 {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
 .year-heading {
   color: var(--muted);
   font: 400 0.875rem / 1.5 var(--font-mono);
@@ -462,11 +515,22 @@ h4 {
   margin-top: 0.75rem;
 }
 
-.site-footer {
-  border-top: 1px solid var(--rule);
-  margin-top: 3.5rem;
-  padding-block: 1rem 2.5rem;
-  font-size: 0.875rem;
+.social-links {
+  margin-top: 0.75rem;
+}
+
+.social-links ul {
+  align-items: center;
+  column-gap: 0.75rem;
+}
+
+.social-links a {
+  display: block;
+}
+
+.social-links svg {
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 .prose {

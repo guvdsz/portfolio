@@ -7,6 +7,8 @@ export type LocalizedPaths = Partial<Localized<string>>
 export const homePaths = { pt: '/pt', en: '/en' } satisfies Localized<string>
 export const notesPaths = { pt: '/pt/notes', en: '/en/notes' } satisfies Localized<string>
 
+export const booksPaths = { pt: '/pt/books', en: '/en/books' } satisfies Localized<string>
+
 export function requireLocale(value: string): Locale {
   if (!isLocale(value)) notFound()
   return value

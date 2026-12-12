@@ -1,7 +1,9 @@
 {
   "navigation": {
     "notes": "Notes",
+    "books": "Books",
     "primary": "Main navigation",
+    "social": "Social links",
     "language": "Language",
     "darkMode": "Theme (dark mode)",
     "skip": "Skip to content"
@@ -35,9 +37,14 @@
     "empty": "I’m preparing the projects I want to share here.",
     "back": "Back to projects"
   },
+  "books": {
+    "title": "Books",
+    "description": "What I’m reading at the moment.",
+    "reading": "Currently reading"
+  },
   "notes": {
     "title": "Writing",
-    "description": "Notes on what I learn from working with files, streams, and connections in Node.js.",
-    "all": "All notes"
+    "all": "All notes",
+    "empty": "I’m preparing the notes I want to share here."
   }
 }

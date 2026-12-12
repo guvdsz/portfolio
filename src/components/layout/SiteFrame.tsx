@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react'
 import { Container } from '@/components/ui/Container'
-import { socialLinks } from '@/lib/site'
 import { Header } from './Header'
-import { Footer } from './Footer'
+import { SocialLinks } from './SocialLinks'
 
 type SiteFrameProps = Parameters<typeof Header>[0] & { children: ReactNode }
 
@@ -11,10 +10,10 @@ export function SiteFrame({ children, ...header }: SiteFrameProps) {
     <Container>
       <a className="skip-link" href="#content">{header.labels.skip}</a>
       <Header {...header} />
+      <SocialLinks label={header.labels.social} />
       <main className="site-main" id="content" tabIndex={-1}>
         {children}
       </main>
-      <Footer links={socialLinks} />
     </Container>
   )
 }

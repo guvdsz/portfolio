@@ -20,46 +20,7 @@ interface Note {
   versions: Partial<Localized<NoteVersion>>
 }
 
-export const notes: readonly Note[] = [
-  {
-    id: 'file-buffers',
-    versions: {
-      pt: {
-        slug: 'readfile-sem-codificacao',
-        title: 'O que fs.readFile() devolve quando eu omito a codificação?',
-        description: 'Do Buffer ao descritor de arquivo no Node.js.',
-        publishedAt: '2026-11-15',
-        load: () => import('../../content/notes/pt/readfile-sem-codificacao.mdx'),
-      },
-      en: {
-        slug: 'readfile-without-encoding',
-        title: 'What does fs.readFile() return if I omit the encoding?',
-        description: 'From Buffer to file descriptors in Node.js.',
-        publishedAt: '2026-11-15',
-        load: () => import('../../content/notes/en/readfile-without-encoding.mdx'),
-      },
-    },
-  },
-  {
-    id: 'tcp-backpressure',
-    versions: {
-      pt: {
-        slug: 'backpressure-em-uploads-tcp',
-        title: 'Quando a rede entrega dados mais rápido do que o disco consegue gravar',
-        description: 'Como pause(), resume() e drain se encaixam em um upload por TCP.',
-        publishedAt: '2026-11-15',
-        load: () => import('../../content/notes/pt/backpressure-em-uploads-tcp.mdx'),
-      },
-      en: {
-        slug: 'backpressure-in-tcp-uploads',
-        title: 'When the network sends data faster than the disk can write',
-        description: 'Where pause(), resume(), and drain fit in a TCP upload.',
-        publishedAt: '2026-11-15',
-        load: () => import('../../content/notes/en/backpressure-in-tcp-uploads.mdx'),
-      },
-    },
-  },
-]
+export const notes: readonly Note[] = []
 
 export function listNotes(locale: Locale): NoteVersion[] {
   return notes.flatMap(({ versions }) => versions[locale] ?? [])
