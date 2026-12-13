@@ -12,11 +12,11 @@ export interface Book {
 
 export const books: readonly Book[] = [
   {
-    id: 'the-linux-command-line-3e',
-    title: 'The Linux Command Line, 3rd Edition',
-    author: 'William Shotts',
-    asin: '1718504527',
-    cover: { src: '/books/the-linux-command-line-3e.jpg', width: 475, height: 630 },
+    id: 'ai-engineering',
+    title: 'AI Engineering: Building Applications with Foundation Models',
+    author: 'Chip Huyen',
+    asin: '1098166302',
+    cover: { src: '/books/ai-engineering.jpg', width: 381, height: 500 },
     status: 'reading',
   },
 ]
