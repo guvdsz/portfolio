@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { SiteFrame } from '@/components/layout/SiteFrame'
+import { ProjectCarousel } from '@/components/portfolio/ProjectCarousel'
+import { ProjectSlide } from '@/components/portfolio/ProjectSlide'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { Prose } from '@/components/ui/Prose'
 import { getProject, projects } from '@/data/projects'
@@ -55,6 +57,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </p>
           <p>{version.description}</p>
         </header>
+        <ProjectCarousel
+          labels={labels.gallery}
+          slides={(version.slides ?? []).map((slide) => ({
+            id: slide.id,
+            caption: slide.caption,
+            content: <ProjectSlide slide={slide} />,
+          }))}
+        />
         <Prose>
           {version.sections.map(({ title, ...content }) => (
             <section key={title}>

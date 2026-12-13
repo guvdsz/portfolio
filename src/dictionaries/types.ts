@@ -35,5 +35,10 @@ export interface Dictionary {
     back: string
     stack: string
     links: string
+    gallery: {
+      label: string
+      previous: string
+      next: string
+    }
   }
 }

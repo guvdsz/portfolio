@@ -2,6 +2,26 @@ import 'server-only'
 import type { Locale, Localized } from '@/lib/i18n'
 import { projectPath } from '@/lib/routes'
 
+interface SlideImage {
+  src: `/${string}`
+  width: number
+  height: number
+}
+
+export interface FlowStep {
+  title: string
+  /** Lines are not wrapped; keep each under about 50 characters. */
+  details?: readonly string[]
+}
+
+/** `alt` describes what the slide shows; `caption` says what it is evidence of. */
+export type ProjectSlide = { id: string; alt: string; caption: string } & (
+  | { kind: 'flow'; steps: readonly FlowStep[] }
+  | { kind: 'extraction'; image: SlideImage; imageLabel: string; code: string; codeLabel: string }
+  | { kind: 'table'; title: string; columns: readonly string[]; rows: readonly (readonly string[])[]; note: string }
+  | { kind: 'image'; image: SlideImage; mobileImage?: SlideImage }
+)
+
 export interface ProjectVersion {
   slug: string
   title: string
@@ -9,6 +29,8 @@ export interface ProjectVersion {
   /** Each section is a paragraph (`text`) or a bullet list (`items`). */
   sections: readonly ({ title: string } & ({ text: string } | { items: readonly string[] }))[]
   links: readonly { label: string; href: string }[]
+  /** Slides for the project page carousel; it is hidden when there are none. */
+  slides?: readonly ProjectSlide[]
 }
 
 interface Project {
@@ -22,6 +44,42 @@ interface Project {
 
 const reembolsaaiDemo = 'https://reembolsaai-production.up.railway.app/docs'
 const reembolsaaiCode = 'https://github.com/guvdsz/reembolsaai'
+
+// Excerpt of evals/data/ground-truth.json for nf-001; the latest eval run returned the same values.
+const receiptExtractionExcerpt = `{
+  "type": "CF-e SAT",
+  "document": {
+    "number": "048213",
+    "accessKey": "35260331840276000101590001845260482133177255",
+    "issuedAt": "2026-03-04T12:47:19-03:00",
+    …
+  },
+  "issuer": {
+    "legalName": "Sabor da Vila Restaurante Ltda",
+    "cnpj": "31.840.276/0001-01",
+    …
+  },
+  "items": [
+    {
+      "description": "PRATO EXECUTIVO FILE DE FRANGO",
+      "totalPrice": 38.9,
+      "isPotentiallyNonReimbursable": false,
+      …
+    },
+    …
+  ],
+  "totals": { "subtotal": 57.4, "surcharge": 5.74, "total": 63.14, … },
+  "payments": [
+    { "method": "CARTAO_CREDITO", "amountPaid": 63.14, "change": 0 }
+  ],
+  …
+}`
+
+const reembolsaaiImages = {
+  receipt: { src: '/projects/reembolsaai/receipt-nf-001.png', width: 720, height: 1487 },
+  swagger: { src: '/projects/reembolsaai/swagger-endpoints-desktop.png', width: 1520, height: 1200 },
+  swaggerMobile: { src: '/projects/reembolsaai/swagger-endpoints-mobile.png', width: 840, height: 1450 },
+} as const
 
 export const projects: readonly Project[] = [
   {
@@ -60,6 +118,54 @@ export const projects: readonly Project[] = [
           { label: 'Demo (Swagger)', href: reembolsaaiDemo },
           { label: 'Código', href: reembolsaaiCode },
         ],
+        slides: [
+          {
+            id: 'flow',
+            kind: 'flow',
+            alt: 'Diagrama em cinco etapas, de cima para baixo: comprovante enviado pelo funcionário; LLM extrai os dados em saída estruturada; recomendação de aprovar, revisar ou rejeitar; validação em código dos dígitos verificadores e das regras de orçamento; decisão final do gestor.',
+            caption: 'Do comprovante à decisão: a LLM extrai e recomenda, o código valida, o gestor decide.',
+            steps: [
+              { title: 'Comprovante enviado pelo funcionário' },
+              { title: 'LLM extrai os dados', details: ['saída estruturada (Zod)'] },
+              { title: 'Recomendação', details: ['aprovar, revisar ou rejeitar'] },
+              { title: 'Validação em código', details: ['dígitos verificadores de CNPJ e chave de acesso,', 'regras de orçamento'] },
+              { title: 'Decisão final do gestor' },
+            ],
+          },
+          {
+            id: 'extraction',
+            kind: 'extraction',
+            alt: 'Cupom fiscal fictício CF-e SAT do Restaurante Sabor da Vila, com três itens e valor total de R$ 63,14, exibido ao lado do JSON extraído com tipo do documento, chave de acesso, emissor, itens, totais e pagamento.',
+            caption: 'Saída estruturada validada com Zod a partir de um comprovante do conjunto de evals.',
+            image: reembolsaaiImages.receipt,
+            imageLabel: 'Comprovante nf-001',
+            code: receiptExtractionExcerpt,
+            codeLabel: 'Saída estruturada (trecho)',
+          },
+          {
+            id: 'evals',
+            kind: 'table',
+            alt: 'Tabela com os resultados da execução de 12/12/2026: extração, recomendação com a extração de referência, recomendação ponta a ponta e aprovações indevidas.',
+            caption: 'Última execução dos evals: 100% dos 360 campos extraídos corretos, 93,3% de acerto nas recomendações e nenhuma aprovação indevida.',
+            title: 'Execução de 12/12/2026 com claude-haiku-5-5',
+            columns: ['Medição', 'Acertos', 'Taxa'],
+            rows: [
+              ['Extração (campos comparados)', '360 / 360', '100%'],
+              ['Recomendação com a extração de referência', '42 / 45', '93,3%'],
+              ['Recomendação ponta a ponta', '42 / 45', '93,3%'],
+              ['Aprovações indevidas', '0', ''],
+            ],
+            note: '15 comprovantes, 3 repetições por caso, 135 chamadas concluídas sem erros. Fonte: README do repositório.',
+          },
+          {
+            id: 'swagger',
+            kind: 'image',
+            alt: 'Captura da documentação Swagger do ReembolsaAI com os endpoints de autenticação (login, cadastro, refresh, logout e perfil) e de reembolsos (listagem, envio de comprovante, reprocessamento e decisão do gestor).',
+            caption: 'API publicada, com documentação interativa para testar pelo navegador.',
+            image: reembolsaaiImages.swagger,
+            mobileImage: reembolsaaiImages.swaggerMobile,
+          },
+        ],
       },
       en: {
         slug: 'reembolsaai',
@@ -91,6 +197,54 @@ export const projects: readonly Project[] = [
         links: [
           { label: 'Demo (Swagger)', href: reembolsaaiDemo },
           { label: 'Code', href: reembolsaaiCode },
+        ],
+        slides: [
+          {
+            id: 'flow',
+            kind: 'flow',
+            alt: 'Five-step diagram, top to bottom: receipt submitted by the employee; LLM extracts the data as structured output; recommendation to approve, review, or reject; validation in code of check digits and budget rules; the manager’s final decision.',
+            caption: 'From receipt to decision: the LLM extracts and recommends, code validates, the manager decides.',
+            steps: [
+              { title: 'Receipt submitted by the employee' },
+              { title: 'LLM extracts the data', details: ['structured output (Zod)'] },
+              { title: 'Recommendation', details: ['approve, review, or reject'] },
+              { title: 'Validation in code', details: ['check digits for CNPJ and access key,', 'budget rules'] },
+              { title: 'Manager’s final decision' },
+            ],
+          },
+          {
+            id: 'extraction',
+            kind: 'extraction',
+            alt: 'Fictitious CF-e SAT fiscal receipt from Restaurante Sabor da Vila, with three items and a total of R$ 63.14, shown next to the extracted JSON with document type, access key, issuer, items, totals, and payment.',
+            caption: 'Structured output validated with Zod from a receipt in the eval set.',
+            image: reembolsaaiImages.receipt,
+            imageLabel: 'Receipt nf-001',
+            code: receiptExtractionExcerpt,
+            codeLabel: 'Structured output (excerpt)',
+          },
+          {
+            id: 'evals',
+            kind: 'table',
+            alt: 'Table with the results of the 2026-12-12 run: extraction, recommendation using the ground-truth extraction, end-to-end recommendation, and false approvals.',
+            caption: 'Latest eval run: 100% of 360 extracted fields correct, 93.3% of recommendations right, and zero false approvals.',
+            title: '2026-12-12 run with claude-haiku-5-5',
+            columns: ['Measurement', 'Correct', 'Rate'],
+            rows: [
+              ['Extraction (compared fields)', '360 / 360', '100%'],
+              ['Recommendation using the ground-truth extraction', '42 / 45', '93.3%'],
+              ['End-to-end recommendation', '42 / 45', '93.3%'],
+              ['False approvals', '0', ''],
+            ],
+            note: '15 receipts, 3 repetitions per case, 135 calls completed without errors. Source: the repository README.',
+          },
+          {
+            id: 'swagger',
+            kind: 'image',
+            alt: 'Screenshot of the ReembolsaAI Swagger documentation listing the authentication endpoints (login, register, refresh, logout, and profile) and the reimbursement endpoints (list, receipt submission, reprocessing, and manager decision).',
+            caption: 'Deployed API with interactive documentation you can try from the browser.',
+            image: reembolsaaiImages.swagger,
+            mobileImage: reembolsaaiImages.swaggerMobile,
+          },
         ],
       },
     },

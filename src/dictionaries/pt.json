@@ -37,7 +37,12 @@
     "empty": "Estou preparando os projetos que quero compartilhar aqui.",
     "back": "Voltar aos projetos",
     "stack": "Stack",
-    "links": "Links"
+    "links": "Links",
+    "gallery": {
+      "label": "Imagens do projeto",
+      "previous": "Imagem anterior",
+      "next": "Próxima imagem"
+    }
   },
   "books": {
     "title": "Livros",
