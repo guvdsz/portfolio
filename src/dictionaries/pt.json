@@ -16,7 +16,7 @@
     "title": "Sobre mim",
     "paragraphs": [
       [
-        "Sou engenheiro de software com foco em backend, usando TypeScript e ",
+        "Sou engenheiro de software com foco em backend e em aplicações com LLMs. Uso TypeScript e ",
         {
           "text": "Node.js",
           "href": "https://nodejs.org/"
@@ -24,18 +24,20 @@
         " para desenvolver APIs REST, integrar sistemas e modelar dados em SQL."
       ],
       [
-        "Na EloGroup, desenvolvo sistemas para o setor público com JavaScript na plataforma SYDLE ONE. Trabalho com regras de negócio, automação de processos BPM, consultas em Elasticsearch e migração de dados legados nas áreas de saúde, finanças e atendimento ao contribuinte."
+        "Na EloGroup, fui de estagiário a Software Engineer I e a Forward Deployed Engineer em um ano e meio. Desenvolvo sistemas para o setor público com JavaScript na plataforma SYDLE ONE: regras de negócio, automações de processos BPM, integrações com APIs governamentais, consultas em Elasticsearch e migração de dados legados nas áreas de saúde, finanças e atendimento ao contribuinte."
       ],
       [
-        "Tenho estudado arquitetura de software, design systems e conceitos de baixo nível em JavaScript e Node.js."
+        "Sou formado em Análise e Desenvolvimento de Sistemas pela PUC Minas (tecnólogo, concluído em dezembro de 2026). Inglês B2, usado em reuniões diárias com equipe internacional. Tenho estudado engenharia de IA, arquitetura de software, design systems e conceitos de baixo nível em JavaScript e Node.js."
       ]
     ],
-    "description": "Gustavo Viana, engenheiro de software com foco em backend, Node.js e TypeScript. APIs REST, integrações entre sistemas e modelagem de dados SQL."
+    "description": "Gustavo Viana, engenheiro de software com foco em backend e aplicações com LLMs. Node.js, TypeScript, NestJS e PostgreSQL: APIs REST, integrações entre sistemas e evals."
   },
   "projects": {
     "title": "Projetos",
     "empty": "Estou preparando os projetos que quero compartilhar aqui.",
-    "back": "Voltar aos projetos"
+    "back": "Voltar aos projetos",
+    "stack": "Stack",
+    "links": "Links"
   },
   "books": {
     "title": "Livros",

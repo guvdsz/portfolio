@@ -16,7 +16,7 @@
     "title": "About me",
     "paragraphs": [
       [
-        "I’m a software engineer focused on backend development, using TypeScript and ",
+        "I’m a software engineer focused on backend development and LLM applications. I use TypeScript and ",
         {
           "text": "Node.js",
           "href": "https://nodejs.org/"
@@ -24,18 +24,20 @@
         " to build REST APIs, integrate systems, and model data in SQL."
       ],
       [
-        "At EloGroup, I build public-sector systems with JavaScript on the SYDLE ONE platform. I work on business rules, BPM process automation, Elasticsearch queries, and legacy data migration across healthcare, finance, and taxpayer services."
+        "At EloGroup, I went from intern to Software Engineer I to Forward Deployed Engineer in a year and a half. I build public-sector systems with JavaScript on the SYDLE ONE platform: business rules, BPM process automation, integrations with government APIs, Elasticsearch queries, and legacy data migration across healthcare, finance, and taxpayer services."
       ],
       [
-        "I’ve been studying software architecture, design systems, and the internals of JavaScript and Node.js."
+        "I hold an associate degree (Tecnólogo) in Systems Analysis and Development from PUC Minas, completed in December 2026. English B2, used in daily meetings with an international team. I’ve been studying AI engineering, software architecture, design systems, and the internals of JavaScript and Node.js."
       ]
     ],
-    "description": "Gustavo Viana, a software engineer focused on backend development, Node.js, and TypeScript. REST APIs, system integrations, and SQL data modeling."
+    "description": "Gustavo Viana, a software engineer focused on backend development and LLM applications. Node.js, TypeScript, NestJS, and PostgreSQL: REST APIs, system integrations, and evals."
   },
   "projects": {
     "title": "Projects",
     "empty": "I’m preparing the projects I want to share here.",
-    "back": "Back to projects"
+    "back": "Back to projects",
+    "stack": "Stack",
+    "links": "Links"
   },
   "books": {
     "title": "Books",

@@ -1,9 +1,11 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { SiteFrame } from '@/components/layout/SiteFrame'
+import { ExternalLink } from '@/components/ui/ExternalLink'
 import { Prose } from '@/components/ui/Prose'
 import { getProject, projects } from '@/data/projects'
 import { getDictionary } from '@/dictionaries'
+import { formatDate } from '@/lib/dates'
 import { pageMetadata } from '@/lib/metadata'
 import { homePaths, requireLocale } from '@/lib/routes'
 import { author } from '@/lib/site'
@@ -37,7 +39,7 @@ export async function generateMetadata({ params }: ProjectPageProps) {
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
-  const { locale, version, paths } = await resolveProject(params)
+  const { locale, version, date, stack, paths } = await resolveProject(params)
   const { navigation, projects: labels } = await getDictionary(locale)
 
   return (
@@ -48,15 +50,34 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <article>
         <header className="project-header">
           <h1>{version.title}</h1>
+          <p className="meta">
+            <time dateTime={date}>{formatDate(locale, date, { month: 'short', year: 'numeric' })}</time>
+          </p>
           <p>{version.description}</p>
         </header>
         <Prose>
-          {version.sections.map(({ title, text }) => (
+          {version.sections.map(({ title, ...content }) => (
             <section key={title}>
               <h2>{title}</h2>
-              <p>{text}</p>
+              {'text' in content ? <p>{content.text}</p> : (
+                <ul>
+                  {content.items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              )}
             </section>
           ))}
+          <section>
+            <h2>{labels.stack}</h2>
+            <p>{stack.join(', ')}</p>
+          </section>
+          <section>
+            <h2>{labels.links}</h2>
+            <ul>
+              {version.links.map(({ label, href }) => (
+                <li key={href}><ExternalLink href={href}>{label}</ExternalLink></li>
+              ))}
+            </ul>
+          </section>
         </Prose>
       </article>
     </SiteFrame>

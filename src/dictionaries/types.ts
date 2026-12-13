@@ -33,5 +33,7 @@ export interface Dictionary {
     title: string
     empty: string
     back: string
+    stack: string
+    links: string
   }
 }
